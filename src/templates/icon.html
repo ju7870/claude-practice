@@ -1,0 +1,76 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span aria-hidden="true">›</span><a href="/category/{{icon_category_id}}/">{{icon_category}}</a><span aria-hidden="true">›</span><span aria-current="page">{{icon_name}}</span>
+  </nav>
+
+  <article class="icon-detail" id="icon-detail" data-id="{{icon_id}}">
+    <div class="icon-stage">
+      <div class="stage-art" id="preview">{{icon_svg}}</div>
+    </div>
+
+    <div class="icon-panel">
+      <p class="eyebrow">{{icon_category}}</p>
+      <h1>{{icon_name}}</h1>
+      <p class="lead">{{icon_story}}</p>
+
+      <fieldset class="control">
+        <legend>색상 바꾸기</legend>
+        <div class="color-row">
+          <label>몸·바탕색 <input type="color" id="c-body" value="{{icon_body}}"></label>
+          <label>포인트색 <input type="color" id="c-accent" value="{{icon_accent}}"></label>
+          <button type="button" class="btn ghost small" id="c-reset">원래 색으로</button>
+        </div>
+        <div class="swatches" id="swatches" aria-label="추천 색상 (클릭하면 몸·바탕색에 적용)"></div>
+      </fieldset>
+
+      <div class="control">
+        <label for="png-size">PNG 크기</label>
+        <select id="png-size">
+          <option value="256">256 × 256 (아이콘)</option>
+          <option value="512" selected>512 × 512 (프로필)</option>
+          <option value="1024">1024 × 1024 (고화질)</option>
+          <option value="2048">2048 × 2048 (인쇄용)</option>
+        </select>
+        <label class="check"><input type="checkbox" id="png-bg"> 흰 배경 넣기 (체크하지 않으면 투명 배경)</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="dl-png">PNG 다운로드</button>
+        <button type="button" class="btn" id="dl-svg">SVG 다운로드</button>
+      </div>
+
+      <div class="share" aria-labelledby="share-title">
+        <h2 id="share-title">공유하기</h2>
+        <p class="muted small-text">바꾼 색상이 링크에 함께 담겨요. 카카오톡·문자 등은 공유하기 버튼으로 보낼 수 있어요.</p>
+        <div class="btn-row">
+          <button type="button" class="btn small" id="share-native">공유하기</button>
+          <button type="button" class="btn small" id="share-copy">링크 복사</button>
+          <a class="btn small" href="{{share_x}}" target="_blank" rel="noopener noreferrer">X(트위터)</a>
+          <a class="btn small" href="{{share_fb}}" target="_blank" rel="noopener noreferrer">페이스북</a>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </article>
+
+  {{@ad}}
+
+  <section class="prose" aria-labelledby="about-icon">
+    <h2 id="about-icon">{{icon_name}} 소개</h2>
+    <p>{{icon_story}}</p>
+    <p>모든 캐릭터는 말랑도감이 직접 디자인한 오리지널 작품이며, SVG 벡터로 제작되어 크기를 아무리 키워도 선이 깨지지 않습니다. 위의 색상 도구로 원하는 분위기에 맞게 색을 바꾼 뒤 PNG 또는 SVG로 내려받을 수 있습니다.</p>
+    <h3>이렇게 활용해 보세요</h3>
+    <ul>{{icon_ideas}}</ul>
+    <h3>관련 키워드</h3>
+    <ul class="tags">{{icon_tags}}</ul>
+    <h3>사용 조건 요약</h3>
+    <p>개인·상업 프로젝트에 무료로 사용할 수 있으며 출처 표기는 필수가 아닙니다(해 주시면 큰 힘이 됩니다). 단, 원본 그대로 재판매하거나 직접 만든 것처럼 배포하는 것은 허용되지 않습니다. 자세한 내용은 <a href="/terms/">이용약관·이용 허락</a>을 확인해 주세요.</p>
+    <p>이 캐릭터로 배경화면이나 프로필 이미지를 만들고 싶다면 <a href="/studio/">스튜디오</a>를, 이모티콘으로 발전시키고 싶다면 <a href="/guide/kakao-emoticon/">이모티콘 제작 가이드</a>를 참고해 보세요.</p>
+  </section>
+
+  <section aria-labelledby="related">
+    <h2 id="related">함께 보면 좋은 캐릭터</h2>
+    {{related_grid}}
+  </section>
+</div>
+<script type="application/json" id="icon-data">{{icon_json}}</script>

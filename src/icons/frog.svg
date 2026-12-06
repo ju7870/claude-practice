@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" stroke="#4a3b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="{{body}}" cx="64" cy="78" rx="48" ry="34"/><circle fill="{{body}}" cx="38" cy="44" r="16"/><circle fill="{{body}}" cx="90" cy="44" r="16"/>
+<g fill="#fff"><circle cx="38" cy="44" r="10"/><circle cx="90" cy="44" r="10"/></g><g fill="#3b2c2c" stroke="none"><circle cx="39" cy="45" r="5"/><circle cx="89" cy="45" r="5"/></g>
+<ellipse fill="{{accent}}" stroke="none" cx="64" cy="98" rx="24" ry="10"/><g fill="#FF9EB5" fill-opacity=".7" stroke="none"><ellipse cx="28" cy="80" rx="7" ry="4.5"/><ellipse cx="100" cy="80" rx="7" ry="4.5"/></g><path stroke-width="2.5" d="M40 82 q24 18 48 0"/>
+</svg>

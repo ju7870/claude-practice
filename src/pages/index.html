@@ -1,0 +1,76 @@
+---
+description: 말랑도감은 직접 그린 귀여운 캐릭터와 아이콘을 모아 둔 무료 도감입니다. 색을 바꿔 PNG·SVG로 내려받고, 배경화면과 프로필 이미지도 만들어 보세요.
+scripts: gallery
+faq: true
+---
+<section class="hero wrap">
+  <div class="hero-art" aria-hidden="true">{{@hero_art}}</div>
+  <h1>귀여운 캐릭터·아이콘,<br>무료로 골라 담아요</h1>
+  <p>{{site.name}}은 직접 그린 오리지널 캐릭터 {{icon_count}}종을 모아 둔 무료 도감이에요. 색을 바꿔 PNG·SVG로 내려받고, 배경화면이나 프로필 이미지도 만들어 보세요.</p>
+</section>
+
+<div class="wrap">
+  <div class="toolbar" role="search">
+    <div class="search">
+      <label for="q" class="sr-only">캐릭터 검색</label>
+      <input id="q" type="search" placeholder="캐릭터 검색 (예: 고양이, 간식)" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">전체</button>
+      {{@category_chips}}
+    </div>
+    <p id="result-info" class="result-info" role="status" aria-live="polite">전체 {{icon_count}}개의 캐릭터</p>
+  </div>
+
+  {{@icon_grid}}
+  <div id="empty" class="empty" hidden>
+    <p>찾으시는 캐릭터가 아직 없어요. 다른 키워드로 검색해 보세요.</p>
+    <button type="button" class="btn small" id="reset">필터 초기화</button>
+  </div>
+
+  {{@ad}}
+
+  <section class="prose wide" aria-labelledby="by-cat">
+    <h2 id="by-cat">카테고리별로 둘러보기</h2>
+    <ul class="cat-list">{{@category_cards}}</ul>
+  </section>
+
+  <section class="prose wide" aria-labelledby="how">
+    <h2 id="how">이렇게 사용해 보세요</h2>
+    <ol class="steps">
+      <li><h3>캐릭터 고르기</h3><p>검색창이나 카테고리로 마음에 드는 캐릭터를 찾아 클릭하세요.</p></li>
+      <li><h3>색 바꾸기</h3><p>몸·바탕색과 포인트색을 직접 고르면 미리보기가 바로 바뀝니다.</p></li>
+      <li><h3>내려받기</h3><p>투명 배경 PNG 또는 크기에 상관없이 선명한 SVG로 저장하세요.</p></li>
+      <li><h3>꾸미고 공유하기</h3><p>스튜디오에서 배경화면을 만들거나 링크로 친구에게 공유해 보세요.</p></li>
+    </ol>
+  </section>
+
+  <section class="prose" aria-labelledby="intro">
+    <h2 id="intro">{{site.name}}은 이런 곳이에요</h2>
+    <p>{{site.name}}은 "보기만 해도 기분이 좋아지는 캐릭터를 누구나 부담 없이 쓸 수 있게 하자"는 생각으로 시작한 무료 캐릭터·아이콘 도감입니다. 모든 캐릭터는 운영자가 직접 디자인한 오리지널 작품이고, 크기를 키워도 선이 깨지지 않는 SVG 벡터로 제작했습니다.</p>
+    <p>블로그 대표 이미지, SNS 프로필, 메신저 스티커 시안, 카페 메뉴판, 어린이 학습지, 발표 자료까지 활용 범위는 다양합니다. 다운로드한 이미지는 개인과 상업 프로젝트 모두에 사용할 수 있으며, 자세한 조건은 <a href="/terms/">이용약관·이용 허락</a>에 정리해 두었습니다.</p>
+    <p>더 자세한 이야기가 궁금하다면 <a href="/about/">사이트 소개</a>와 <a href="/features/">기능 소개</a>를, 이모티콘이나 배경화면을 직접 만들어 보고 싶다면 <a href="/guide/">제작 가이드</a>를 읽어 보세요.</p>
+  </section>
+
+  <section class="prose wide" aria-labelledby="feat">
+    <h2 id="feat">주요 기능</h2>
+    <ul class="feature-grid">
+      <li><h3>🔍 검색과 카테고리</h3><p>이름·키워드·분류로 원하는 캐릭터를 빠르게 찾습니다.</p></li>
+      <li><h3>🎨 색상 변경</h3><p>두 가지 색을 바꾸고 결과를 즉시 확인한 뒤 저장합니다.</p></li>
+      <li><h3>⬇️ PNG·SVG 다운로드</h3><p>256px부터 2048px까지 투명 배경 PNG, 또는 벡터 SVG.</p></li>
+      <li><h3>🖼️ 스튜디오</h3><p>패턴 배경화면과 프로필 이미지를 브라우저에서 바로 제작.</p></li>
+      <li><h3>🔗 공유 링크</h3><p>바꾼 색이 담긴 링크를 카카오톡·SNS로 보낼 수 있어요.</p></li>
+      <li><h3>🌙 다크 모드</h3><p>스마트폰·PC 어디서나 편하게 보는 반응형 화면.</p></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details><summary>정말 무료인가요? 회원가입이 필요한가요?</summary><p>모든 캐릭터는 무료이며 회원가입이나 로그인 없이 바로 내려받을 수 있습니다.</p></details>
+    <details><summary>상업적으로 사용해도 되나요?</summary><p>네, 블로그·상품 디자인·광고 이미지 등 상업 프로젝트에도 사용할 수 있습니다. 다만 원본 그대로 재판매하거나 직접 만든 것처럼 배포하는 것은 허용되지 않아요. 자세한 내용은 이용약관을 확인해 주세요.</p></details>
+    <details><summary>출처 표기를 꼭 해야 하나요?</summary><p>필수는 아니지만 "말랑도감" 출처를 남겨 주시면 사이트 운영에 큰 힘이 됩니다.</p></details>
+    <details><summary>PNG와 SVG 중 무엇을 받아야 하나요?</summary><p>SNS·메신저에 올리거나 문서에 넣을 때는 PNG, 크기를 자유롭게 바꾸거나 인쇄·편집할 때는 SVG를 추천합니다. 차이점은 <a href="/guide/svg-vs-png/">SVG와 PNG 비교 가이드</a>에서 자세히 설명해요.</p></details>
+    <details><summary>내가 바꾼 색이나 만든 이미지가 서버에 저장되나요?</summary><p>아니요. 색 변경과 이미지 생성은 모두 이용자의 브라우저 안에서 처리되며 서버로 업로드되지 않습니다.</p></details>
+    <details><summary>새 캐릭터는 언제 추가되나요?</summary><p>카테고리와 캐릭터를 꾸준히 늘려 갈 예정입니다. 만나고 싶은 캐릭터가 있다면 <a href="/contact/">문의하기</a>로 알려 주세요.</p></details>
+  </section>
+</div>
