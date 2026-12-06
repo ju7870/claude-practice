@@ -37,6 +37,9 @@ const icons = data.icons.map((i) => {
   if (!existsSync(file)) throw new Error(`SVG 파일 없음: src/icons/${i.id}.svg`);
   return { ...i, svg: readFileSync(file, 'utf8') };
 });
+// 도감에서 같은 카테고리끼리 모여 보이도록 카테고리 순서대로 정렬 (JSON 안에서는 어디에 추가해도 됨)
+const catOrder = data.categories.map((c) => c.id);
+icons.sort((a, b) => catOrder.indexOf(a.category) - catOrder.indexOf(b.category));
 const fillTpl = (tpl, body, accent) => tpl.replaceAll('{{body}}', body).replaceAll('{{accent}}', accent);
 const inlineSvg = (icon, label = false) =>
   fillTpl(icon.svg, icon.body, icon.accent)

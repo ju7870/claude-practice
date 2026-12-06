@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" stroke="#4a3b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g fill="{{body}}"><rect x="18" y="46" width="20" height="36" rx="10"/><rect x="28" y="68" width="24" height="14" rx="7"/><rect x="90" y="36" width="20" height="36" rx="10"/><rect x="76" y="58" width="24" height="14" rx="7"/></g>
+<rect fill="{{body}}" x="44" y="26" width="40" height="84" rx="20"/>
+<circle fill="{{accent}}" cx="64" cy="22" r="7"/><circle fill="#FFE066" stroke="none" cx="64" cy="22" r="2.5"/>
+<path stroke-width="2" d="M50 44 l-4 -2 M78 44 l4 -2 M50 88 l-4 -2 M78 88 l4 -2"/>
+<g fill="#3b2c2c" stroke="none"><circle cx="53" cy="60" r="4"/><circle cx="75" cy="60" r="4"/></g><g fill="#fff" stroke="none"><circle cx="54.6" cy="58.2" r="1.32"/><circle cx="76.6" cy="58.2" r="1.32"/></g><g fill="#FF9EB5" fill-opacity=".7" stroke="none"><ellipse cx="46" cy="68" rx="7" ry="4.5"/><ellipse cx="82" cy="68" rx="7" ry="4.5"/></g><path stroke-width="2.5" d="M59 68 q2.5 4 5 0 q2.5 4 5 0"/>
+<path fill="#E59A6B" d="M38 98 H90 L85 122 H43 Z"/>
+</svg>
