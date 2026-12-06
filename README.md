@@ -38,6 +38,8 @@ assets/css, assets/js   스타일과 스크립트 (페이지별 JS는 front matt
 **캐릭터 추가**: `src/icons/<id>.svg` 추가 (색 토큰 `{{body}}`/`{{accent}}` 사용) → `src/data/icons.json` 에 항목 추가 → 빌드.
 상세 페이지·카테고리 페이지·사이트맵·스튜디오 목록에 자동 반영됩니다. 항목마다 `story`(2~3문장)를 직접 써 주세요. 페이지의 고유 텍스트가 SEO와 애드센스 심사에 도움이 됩니다.
 
+**PNG 이미지 추가** (ChatGPT 등으로 만든 일러스트): `docs/adding-images.md` 와 `docs/chatgpt-prompts.md` 참고. 시트 한 장을 `tools/slice-sheet.py` 로 잘라 등록합니다.
+
 **새 페이지(기능) 추가**: `src/pages/<이름>.html` 을 만들고 맨 위에 메타를 적습니다.
 
 ```html

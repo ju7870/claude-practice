@@ -73,7 +73,7 @@ async function draw() {
 
 async function init() {
   const res = await fetch('/assets/data/icons.json');
-  icons = (await res.json()).icons;
+  icons = (await res.json()).icons.filter((i) => i.type !== 'image'); // 스튜디오는 색 변경이 가능한 SVG 항목만 사용
   const want = new URLSearchParams(location.search).get('icon');
   picker.innerHTML = icons.map((i, n) =>
     `<label title="${i.name}"><input type="radio" name="icon" value="${i.id}" aria-label="${i.name}" ${(want ? want === i.id : n === 0) ? 'checked' : ''}><span>${inlineSvg(fillTpl(i.svg, i.body, i.accent))}</span></label>`).join('');

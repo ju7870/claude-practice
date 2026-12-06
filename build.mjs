@@ -8,6 +8,7 @@
 //   src/pages/**/*.html       일반 페이지 (파일 경로 = URL, 맨 위 --- 메타 --- )
 //   src/templates/*.html      데이터로 자동 생성되는 페이지 템플릿 (icon, category)
 //   src/icons/*.svg           캐릭터 원본 ({{body}}, {{accent}} 가 색상 토큰)
+//   src/static/images/*.png   PNG 이미지 항목 (icons.json 에서 "type": "image" 로 등록, tools/slice-sheet.py 로 생성)
 //   src/data/icons.json       캐릭터 이름·설명·태그·카테고리
 //   src/static/**             그대로 복사되는 파일 (_headers, favicon, 도구 등)
 //   assets/**                 CSS / JS / 이미지 (그대로 복사)
@@ -33,6 +34,10 @@ const baseUrl = site.url.replace(/\/$/, '');
 const catById = Object.fromEntries(data.categories.map((c) => [c.id, c]));
 const icons = data.icons.map((i) => {
   if (!catById[i.category]) throw new Error(`알 수 없는 카테고리: ${i.id} → ${i.category}`);
+  if (i.type === 'image') {
+    if (!existsSync(join(SRC, 'static', 'images', `${i.id}.png`))) throw new Error(`PNG 파일 없음: src/static/images/${i.id}.png`);
+    return { ...i, body: '', accent: '', svg: '' };
+  }
   const file = join(SRC, 'icons', `${i.id}.svg`);
   if (!existsSync(file)) throw new Error(`SVG 파일 없음: src/icons/${i.id}.svg`);
   return { ...i, svg: readFileSync(file, 'utf8') };
@@ -72,9 +77,11 @@ function parseFrontMatter(text) {
 }
 
 // ---------- 공통 변수 / 조각 생성 ----------
+const imgTag = (icon, label) => `<img src="/images/${icon.id}.png" alt="${label ? esc(icon.name) : ''}" width="512" height="512" loading="${label ? 'eager' : 'lazy'}" decoding="async">`;
+const art = (icon, label = false) => (icon.type === 'image' ? imgTag(icon, label) : inlineSvg(icon, label));
 const card = (icon) =>
   `<li class="card" data-cat="${icon.category}" data-search="${esc([icon.name, ...icon.tags, catById[icon.category].name].join(' ').toLowerCase())}">` +
-  `<a href="/icons/${icon.id}/"><span class="card-art">${inlineSvg(icon)}</span><span class="card-name">${esc(icon.name)}</span>` +
+  `<a href="/icons/${icon.id}/"><span class="card-art">${art(icon)}</span><span class="card-name">${esc(icon.name)}</span>` +
   `<span class="card-cat">${esc(catById[icon.category].name)}</span></a></li>`;
 const gridOf = (list, id = '') => `<ul class="grid"${id ? ` id="${id}"` : ''}>${list.map(card).join('')}</ul>`;
 const adSlot = () =>
@@ -96,11 +103,11 @@ const globals = {
   '@category_cards': data.categories
     .map((c) => {
       const list = icons.filter((i) => i.category === c.id);
-      return `<li class="cat-card"><a href="/category/${c.id}/"><span class="cat-art">${list.slice(0, 3).map((i) => inlineSvg(i)).join('')}</span><strong>${esc(c.name)}</strong><span>${list.length}개 캐릭터</span></a></li>`;
+      return `<li class="cat-card"><a href="/category/${c.id}/"><span class="cat-art">${list.slice(0, 3).map((i) => art(i)).join('')}</span><strong>${esc(c.name)}</strong><span>${list.length}개 캐릭터</span></a></li>`;
     })
     .join(''),
   '@ad': adSlot(),
-  '@hero_art': ['cat', 'bunny', 'penguin', 'strawberry', 'ghost'].map((id) => icons.find((i) => i.id === id)).filter(Boolean).map((i) => inlineSvg(i)).join(''),
+  '@hero_art': ['cat', 'bunny', 'penguin', 'strawberry', 'ghost'].map((id) => icons.find((i) => i.id === id)).filter(Boolean).map((i) => art(i)).join(''),
 };
 
 // ---------- 페이지 수집 ----------
@@ -122,19 +129,21 @@ function walk(dir, base = '') {
 walk(join(SRC, 'pages'));
 
 const tplIcon = parseFrontMatter(read('src', 'templates', 'icon.html'));
+const tplIconImage = parseFrontMatter(read('src', 'templates', 'icon-image.html'));
 const tplCat = parseFrontMatter(read('src', 'templates', 'category.html'));
 for (const icon of icons) {
   const cat = catById[icon.category];
+  const isImg = icon.type === 'image';
   const related = [...icons.filter((i) => i.category === icon.category && i.id !== icon.id), ...icons.filter((i) => i.category !== icon.category && i.id !== icon.id)].slice(0, 6);
   const url = `${baseUrl}/icons/${icon.id}/`;
   pages.push({
     path: `/icons/${icon.id}/`,
-    title: `${icon.name} - 무료 귀여운 ${cat.name} 아이콘 PNG·SVG 다운로드`,
-    description: `${icon.story.split('.')[0]}. 색상을 바꿔 PNG·SVG로 무료 다운로드하세요.`,
+    title: `${icon.name} - 무료 귀여운 ${cat.name} 이미지 ${isImg ? 'PNG' : 'PNG·SVG'} 다운로드`,
+    description: `${icon.story.split('.')[0]}. ${isImg ? '' : '색상을 바꿔 '}${isImg ? 'PNG' : 'PNG·SVG'}로 무료 다운로드하세요.`,
     parent: `/category/${cat.id}/|${cat.name}`,
-    scripts: 'icon-page',
+    scripts: isImg ? 'image-page' : 'icon-page',
     crumbName: icon.name,
-    body: tplIcon.body,
+    body: (isImg ? tplIconImage : tplIcon).body,
     vars: {
       icon_name: esc(icon.name),
       icon_id: icon.id,
@@ -143,7 +152,7 @@ for (const icon of icons) {
       icon_category_id: cat.id,
       icon_tags: icon.tags.filter((t) => /[가-힣]/.test(t)).map((t) => `<li>#${esc(t)}</li>`).join(''),
       icon_ideas: icon.ideas.map((t) => `<li>${esc(t)}</li>`).join(''),
-      icon_svg: inlineSvg(icon, true),
+      icon_svg: art(icon, true),
       icon_body: icon.body,
       icon_accent: icon.accent,
       icon_json: jsonForHtml({ id: icon.id, name: icon.name, body: icon.body, accent: icon.accent, svg: icon.svg }),
@@ -228,7 +237,7 @@ for (const page of pages) {
 }
 
 // 클라이언트용 데이터 (스튜디오 등에서 사용)
-write(join(DIST, 'assets', 'data', 'icons.json'), JSON.stringify({ categories: data.categories, icons: icons.map(({ id, name, category, body, accent, svg }) => ({ id, name, category, body, accent, svg })) }));
+write(join(DIST, 'assets', 'data', 'icons.json'), JSON.stringify({ categories: data.categories, icons: icons.map(({ id, name, category, body, accent, svg, type }) => ({ id, name, category, body, accent, svg, type: type || 'svg' })) }));
 // 사이트맵 / robots / ads.txt
 write(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map((p) => `  <url><loc>${baseUrl}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);

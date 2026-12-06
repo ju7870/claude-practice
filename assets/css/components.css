@@ -36,7 +36,7 @@
 .card[hidden] { display: none; }
 .card a { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: 1rem .6rem .9rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); transition: transform .15s, box-shadow .15s; height: 100%; }
 .card a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.card-art svg { width: 96px; height: 96px; }
+.card-art svg, .card-art img { width: 96px; height: 96px; object-fit: contain; }
 .card-name { font-weight: 700; margin-top: .3rem; }
 .card-cat { font-size: .8rem; color: var(--muted); }
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
@@ -46,7 +46,7 @@
 .cat-card a { display: flex; flex-direction: column; gap: .2rem; align-items: center; padding: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); height: 100%; }
 .cat-card a:hover { box-shadow: var(--shadow); }
 .cat-art { display: flex; gap: .2rem; margin-bottom: .4rem; }
-.cat-art svg { width: 52px; height: 52px; }
+.cat-art svg, .cat-art img { width: 52px; height: 52px; object-fit: contain; }
 .cat-card span:last-child { color: var(--muted); font-size: .9rem; }
 
 /* 본문 텍스트 섹션 */
@@ -92,7 +92,7 @@ th { background: var(--surface-2); }
 .icon-stage { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 2rem; display: grid; place-items: center; position: sticky; top: 80px;
   background-image: linear-gradient(45deg, var(--surface-2) 25%, transparent 25%, transparent 75%, var(--surface-2) 75%), linear-gradient(45deg, var(--surface-2) 25%, transparent 25%, transparent 75%, var(--surface-2) 75%);
   background-size: 24px 24px; background-position: 0 0, 12px 12px; }
-.stage-art svg { width: min(320px, 70vw); height: auto; }
+.stage-art svg, .stage-art img { width: min(320px, 70vw); height: auto; }
 .control { border: 0; padding: 0; margin: 1.2rem 0; }
 .control legend, .control > label:first-child { font-weight: 700; margin-bottom: .4rem; display: block; padding: 0; }
 .color-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }

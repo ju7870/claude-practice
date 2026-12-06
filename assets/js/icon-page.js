@@ -1,5 +1,6 @@
 // 캐릭터 상세: 색상 변경 미리보기 · PNG/SVG 다운로드 · 공유
 import { fillTpl, inlineSvg, svgToPng, saveBlob, isHex } from './lib/svg.js';
+import { makeSay, setupShare } from './lib/share.js';
 
 const icon = JSON.parse(document.getElementById('icon-data').textContent);
 const $ = (id) => document.getElementById(id);
@@ -19,7 +20,7 @@ function paint() {
   if (accent.value.toLowerCase() !== icon.accent.toLowerCase()) p.set('accent', accent.value.slice(1));
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
 }
-const say = (msg) => { status.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => (status.textContent = ''), 3500); };
+const say = makeSay(status);
 
 [body, accent].forEach((el) => el.addEventListener('input', paint));
 $('c-reset').addEventListener('click', () => { body.value = icon.body; accent.value = icon.accent; paint(); });
@@ -44,15 +45,6 @@ $('dl-png').addEventListener('click', async () => {
   } catch { say('PNG 변환에 실패했어요. SVG로 받아 주세요.'); }
 });
 
-async function copyLink() {
-  try { await navigator.clipboard.writeText(location.href); say('링크를 복사했어요.'); }
-  catch { prompt('아래 링크를 복사해 주세요', location.href); }
-}
-$('share-copy').addEventListener('click', copyLink);
-$('share-native').addEventListener('click', async () => {
-  if (!navigator.share) return copyLink();
-  try { await navigator.share({ title: `${icon.name} - 말랑도감`, text: '귀여운 캐릭터를 만나 보세요!', url: location.href }); }
-  catch { /* 사용자가 취소 */ }
-});
+setupShare({ name: icon.name, say, copyBtn: $('share-copy'), nativeBtn: $('share-native') });
 
 paint();
