@@ -36,6 +36,51 @@ def remove_background(cell: Image.Image, tol: int) -> Image.Image:
     return cell
 
 
+def slice_by_components(sheet, rows, cols, tol, size, pad, out, ids):
+    """시트 전체에서 배경을 먼저 지우고, 서로 이어진 덩어리를 가장 가까운 칸에 배정한다.
+    (칸 경계를 넘는 꼬리·귀가 잘리지 않고, 연한 색 캐릭터의 안쪽이 지워지지 않는다.)"""
+    import numpy as np
+    from scipy import ndimage
+    rgba = sheet.convert("RGBA")
+    arr = np.array(rgba)
+    rgb = arr[..., :3].astype(int)
+    bg = np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0)
+    near = (np.abs(rgb - bg).max(axis=2) <= tol)
+    # 외곽선의 작은 틈으로 배경이 새어 들어가지 않게, 배경 영역을 살짝 깎은 뒤 이어진 것만 고르고 다시 부풀린다
+    core = ndimage.binary_erosion(near, iterations=4, border_value=1)
+    lab, n = ndimage.label(core)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bgmask = ndimage.binary_dilation(np.isin(lab, list(border)), iterations=4) & near
+    arr[bgmask, 3] = 0
+    # 캐릭터 덩어리(불투명 영역)를 2px 팽창해 이어 붙인 뒤 라벨링 (하트·반짝이 같은 떨어진 조각 포함)
+    fg = arr[..., 3] > 0
+    grown = ndimage.binary_dilation(fg, iterations=14)
+    comp, m = ndimage.label(grown)
+    H, W = fg.shape
+    cw, ch = W / cols, H / rows
+    cells = {}
+    for k in range(1, m + 1):
+        ys, xs = np.where((comp == k) & fg)
+        if len(ys) < 400:
+            continue
+        cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+        idx = int(min(rows - 1, cy // ch)) * cols + int(min(cols - 1, cx // cw))
+        cells.setdefault(idx, []).append(k)
+    saved = 0
+    for n_, name in enumerate(ids):
+        if n_ not in cells:
+            print(f"  건너뜀 (빈 칸): {name}")
+            continue
+        mask = np.isin(comp, cells[n_]) & fg
+        a = arr.copy()
+        a[~mask, 3] = 0
+        res = to_square(Image.fromarray(a), size, pad)
+        res.save(out / f"{name}.png", optimize=True)
+        saved += 1
+        print(f"  saved: {name}")
+    print(f"done: {saved}")
+
+
 def to_square(img: Image.Image, size: int, pad_ratio: float) -> Image.Image:
     bbox = img.getchannel("A").getbbox()
     if not bbox:
@@ -60,6 +105,7 @@ def main():
     ap.add_argument("--size", type=int, default=512, help="출력 정사각형 크기(px)")
     ap.add_argument("--tol", type=int, default=60, help="배경 제거 허용 오차 (클수록 더 많이 지움)")
     ap.add_argument("--pad", type=float, default=0.06, help="가장자리 여백 비율")
+    ap.add_argument("--components", action="store_true", help="칸 경계를 넘는 그림·연한 색 캐릭터용: 시트 전체 배경 제거 후 덩어리별로 자름 (--tol 은 10~20 권장)")
     ap.add_argument("--trim-edge", type=int, default=0, help="셀 가장자리를 이 픽셀만큼 안쪽으로 깎고 시작 (격자선이 보일 때)")
     args = ap.parse_args()
 
@@ -74,6 +120,9 @@ def main():
     cw, ch = sheet.width / args.cols, sheet.height / args.rows
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.components:
+        slice_by_components(sheet, args.rows, args.cols, args.tol, args.size, args.pad, out, ids)
+        return
     saved = 0
     for n, name in enumerate(ids):
         r, c = divmod(n, args.cols)
