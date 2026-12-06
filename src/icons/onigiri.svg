@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" stroke="#4a3b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="{{body}}" d="M64 14 Q71 14 77 23 L111 86 Q121 108 100 112 L28 112 Q7 108 17 86 L51 23 Q57 14 64 14 Z"/>
+<path fill="{{accent}}" d="M37 88 H91 L100 111 H28 Z"/><g fill="#3b2c2c" stroke="none"><circle cx="50" cy="64" r="4.5"/><circle cx="78" cy="64" r="4.5"/></g><g fill="#fff" stroke="none"><circle cx="51.6" cy="62.2" r="1.485"/><circle cx="79.6" cy="62.2" r="1.485"/></g><g fill="#FF9EB5" fill-opacity=".7" stroke="none"><ellipse cx="41" cy="73" rx="7" ry="4.5"/><ellipse cx="87" cy="73" rx="7" ry="4.5"/></g><path stroke-width="2.5" d="M59 72 q2.5 4 5 0 q2.5 4 5 0"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "malrang-dogam",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "귀여운 캐릭터·아이콘 도감 (Cloudflare Pages 정적 사이트)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  }
+}

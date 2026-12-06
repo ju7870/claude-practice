@@ -1,0 +1,86 @@
+---
+title: 스튜디오 - 귀여운 배경화면·프로필 이미지 만들기
+description: 말랑도감 캐릭터로 스마트폰 배경화면, 데스크톱 배경화면, 프로필 이미지를 직접 만들어 보세요. 배경색과 패턴을 고르고 PNG로 저장할 수 있어요.
+scripts: studio
+---
+<div class="wrap">
+  <header class="page-head center">
+    <h1>스튜디오</h1>
+    <p class="lead">캐릭터와 배경을 골라 나만의 배경화면·프로필 이미지를 만들어 보세요.</p>
+  </header>
+
+  <form class="studio" id="studio-form" onsubmit="return false">
+    <div class="studio-panel">
+      <fieldset>
+        <legend>1. 캐릭터</legend>
+        <div class="pick-grid" id="picker" role="radiogroup" aria-label="캐릭터 선택"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. 이미지 종류</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="size" value="phone" checked><span>스마트폰 배경</span></label>
+          <label><input type="radio" name="size" value="desktop"><span>PC 배경</span></label>
+          <label><input type="radio" name="size" value="profile"><span>프로필(정사각)</span></label>
+        </div>
+        <label class="check" id="round-wrap" hidden><input type="checkbox" id="round"> 원형으로 자르기 (바깥은 투명)</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. 배경</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="bg" value="solid"><span>단색</span></label>
+          <label><input type="radio" name="bg" value="gradient" checked><span>그라데이션</span></label>
+          <label><input type="radio" name="bg" value="dots"><span>물방울</span></label>
+          <label><input type="radio" name="bg" value="stripes"><span>줄무늬</span></label>
+        </div>
+        <div class="row2" style="margin-top:.7rem">
+          <label>배경색 <input type="color" id="c1" value="#FFE1EA"></label>
+          <label id="c2-wrap">보조색 <input type="color" id="c2" value="#FFB3C7"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. 배치</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="layout" value="single" checked><span>가운데 하나</span></label>
+          <label><input type="radio" name="layout" value="tile"><span>패턴 반복</span></label>
+        </div>
+        <label for="scale" style="display:block;margin-top:.7rem">캐릭터 크기</label>
+        <input type="range" id="scale" min="20" max="90" value="55">
+      </fieldset>
+      <fieldset>
+        <legend>5. 캐릭터 색 (선택)</legend>
+        <label class="check"><input type="checkbox" id="custom"> 캐릭터 색을 직접 바꾸기</label>
+        <div class="row2" style="margin-top:.5rem">
+          <label>몸·바탕 <input type="color" id="c-body" value="#FFB3C7" disabled></label>
+          <label>포인트 <input type="color" id="c-accent" value="#FFFFFF" disabled></label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn primary" id="download">PNG로 저장하기</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="canvas" width="1080" height="2340" aria-label="만든 이미지 미리보기"></canvas>
+      <p class="muted small-text" style="margin:.8rem 0 0">저장 크기: <span id="size-label">1080 × 2340px</span></p>
+    </div>
+  </form>
+
+  <noscript><p class="notice">스튜디오는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <section class="prose" aria-labelledby="how">
+    <h2 id="how">스튜디오 사용 방법</h2>
+    <p>스튜디오는 별도의 프로그램 설치나 회원가입 없이 브라우저에서 바로 쓰는 이미지 제작 도구입니다. 모든 처리는 이용자의 기기 안에서 이뤄지고, 만든 이미지는 서버로 전송되지 않습니다.</p>
+    <ol>
+      <li>왼쪽에서 캐릭터를 고르고, 만들고 싶은 이미지 종류(스마트폰·PC 배경, 프로필)를 선택하세요.</li>
+      <li>배경 스타일과 색을 정하세요. 단색은 깔끔하고, 물방울·줄무늬는 귀여운 느낌을 줍니다.</li>
+      <li>캐릭터를 가운데 하나만 둘지, 패턴으로 반복할지 정하고 크기를 조절하세요.</li>
+      <li>마음에 들면 "PNG로 저장하기"를 눌러 내려받으면 끝!</li>
+    </ol>
+    <h3>잘 만드는 팁</h3>
+    <ul>
+      <li>스마트폰 잠금화면은 시계가 위쪽에 놓이므로 캐릭터를 아래쪽에 두는 편이 안정적이에요. 캐릭터 크기를 줄이거나 패턴 반복을 추천합니다.</li>
+      <li>배경색과 캐릭터 색이 너무 비슷하면 윤곽이 묻힐 수 있어요. 캐릭터 색을 직접 바꿔 대비를 주세요.</li>
+      <li>프로필 이미지는 앱마다 원형으로 잘리는 경우가 많으니 "원형으로 자르기"로 미리 확인해 보세요.</li>
+    </ul>
+    <p>더 자세한 구도와 크기 가이드는 <a href="/guide/profile-wallpaper/">프로필·배경화면 만들기 가이드</a>에서 확인할 수 있습니다. 만든 이미지는 이용약관 범위 안에서 자유롭게 사용할 수 있습니다.</p>
+  </section>
+</div>

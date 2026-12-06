@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" stroke="#4a3b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="{{body}}" cx="44" cy="32" rx="12" ry="28" transform="rotate(-8 44 32)"/><ellipse fill="{{accent}}" stroke="none" cx="44" cy="34" rx="6" ry="19" transform="rotate(-8 44 34)"/>
+<ellipse fill="{{body}}" cx="84" cy="32" rx="12" ry="28" transform="rotate(8 84 32)"/><ellipse fill="{{accent}}" stroke="none" cx="84" cy="34" rx="6" ry="19" transform="rotate(8 84 34)"/>
+<ellipse fill="{{body}}" cx="64" cy="82" rx="42" ry="34"/><g fill="#3b2c2c" stroke="none"><circle cx="44" cy="80" r="4.5"/><circle cx="84" cy="80" r="4.5"/></g><g fill="#fff" stroke="none"><circle cx="45.6" cy="78.2" r="1.485"/><circle cx="85.6" cy="78.2" r="1.485"/></g><g fill="#FF9EB5" fill-opacity=".7" stroke="none"><ellipse cx="34" cy="90" rx="7" ry="4.5"/><ellipse cx="94" cy="90" rx="7" ry="4.5"/></g>
+<path fill="{{accent}}" stroke-width="2" d="M60 86 h8 l-4 5 z"/><path stroke-width="2.5" d="M64 91 v3 M64 94 q-4 4 -8 1 M64 94 q4 4 8 1"/>
+</svg>

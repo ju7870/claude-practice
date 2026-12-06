@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" stroke="#4a3b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle fill="{{body}}" cx="30" cy="42" r="12"/><circle fill="{{accent}}" stroke="none" cx="30" cy="43" r="6"/><circle fill="{{body}}" cx="98" cy="42" r="12"/><circle fill="{{accent}}" stroke="none" cx="98" cy="43" r="6"/>
+<ellipse fill="{{body}}" cx="64" cy="76" rx="49" ry="40"/><ellipse fill="{{accent}}" stroke="none" cx="64" cy="92" rx="30" ry="18"/>
+<g fill="#3b2c2c" stroke="none"><circle cx="41" cy="68" r="5"/><circle cx="87" cy="68" r="5"/></g><g fill="#fff" stroke="none"><circle cx="42.6" cy="66.2" r="1.6500000000000001"/><circle cx="88.6" cy="66.2" r="1.6500000000000001"/></g><g fill="#FF9EB5" fill-opacity=".7" stroke="none"><ellipse cx="27" cy="82" rx="7" ry="4.5"/><ellipse cx="101" cy="82" rx="7" ry="4.5"/></g><path fill="#FF9EB5" stroke-width="2" d="M60 78 h8 l-4 5 z"/><path stroke-width="2.5" d="M64 83 v3 M64 86 q-5 4 -9 1 M64 86 q5 4 9 1"/><rect fill="#fff" stroke-width="2" x="60" y="88" width="8" height="8" rx="2"/>
+</svg>

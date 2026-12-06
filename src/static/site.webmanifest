@@ -1,0 +1,14 @@
+{
+  "name": "말랑도감",
+  "short_name": "말랑도감",
+  "description": "귀여운 캐릭터·아이콘 무료 도감",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8fa",
+  "theme_color": "#ff8fab",
+  "lang": "ko",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
